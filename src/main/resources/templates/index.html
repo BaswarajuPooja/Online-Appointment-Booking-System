@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Appointment Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1>Medical Appointments</h1>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/doctors">Doctors</a></li>
+                    <li><a href="/appointments">Appointments</a></li>
+                    <li><a href="/users/login">Login</a></li>
+                    <li><a href="/users/register">Register</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Welcome to Our Medical Appointment Booking System</h1>
+                <p>Book your appointments with our experienced doctors easily and conveniently</p>
+                <div class="cta-buttons">
+                    <a href="/doctors" class="btn btn-primary">Find a Doctor</a>
+                    <a href="/appointments/book" class="btn btn-secondary">Book Appointment</a>
+                </div>
+            </div>
+        </div>
+
+        <section class="features">
+            <div class="container">
+                <h2>Our Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <h3>Easy Booking</h3>
+                        <p>Simple and fast appointment booking process</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Expert Doctors</h3>
+                        <p>Book appointments with experienced medical professionals</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>24/7 Support</h3>
+                        <p>Customer support available round the clock</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Secure System</h3>
+                        <p>Your data is protected with the latest security measures</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Medical Appointment Booking System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

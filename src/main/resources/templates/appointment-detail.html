@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .detail-container {
+            max-width: 600px;
+            margin: 40px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .detail-field {
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .detail-value {
+            color: #666;
+            font-size: 16px;
+        }
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .status-scheduled {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+        .status-cancelled {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .btn-cancel {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        .btn-cancel:hover {
+            background-color: #c82333;
+        }
+        .btn-back {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            display: inline-block;
+        }
+        .btn-back:hover {
+            background-color: #5a6268;
+        }
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">Medical Appointment Booking</div>
+            <ul class="nav-menu">
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/doctors}">Doctors</a></li>
+                <li><a th:href="@{/appointments/my-appointments}">My Appointments</a></li>
+                <li><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <div class="detail-container">
+        <h2>Appointment Details</h2>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <div th:if="${appointment}">
+            <div class="detail-field">
+                <div class="detail-label">Doctor</div>
+                <div class="detail-value" th:text="${appointment.doctor.user.firstName + ' ' + appointment.doctor.user.lastName}">Doctor Name</div>
+            </div>
+
+            <div class="detail-field">
+                <div class="detail-label">Specialization</div>
+                <div class="detail-value" th:text="${appointment.doctor.specialization}">Specialization</div>
+            </div>
+
+            <div class="detail-field">
+                <div class="detail-label">Date & Time</div>
+                <div class="detail-value" th:text="${#temporals.format(appointment.appointmentDateTime, 'dd-MM-yyyy HH:mm')}">Date Time</div>
+            </div>
+
+            <div class="detail-field">
+                <div class="detail-label">Reason for Visit</div>
+                <div class="detail-value" th:text="${appointment.reason ?: 'Not specified'}">Reason</div>
+            </div>
+
+            <div class="detail-field">
+                <div class="detail-label">Status</div>
+                <span class="status-badge" 
+                      th:classappend="${'status-' + appointment.status.toLowerCase()}"
+                      th:text="${appointment.status}">Status</span>
+            </div>
+
+            <div class="detail-field">
+                <div class="detail-label">Doctor's Notes</div>
+                <div class="detail-value" th:text="${appointment.notes ?: 'No notes yet'}">Notes</div>
+            </div>
+
+            <div>
+                <form th:action="@{/appointments/{id}/cancel(id=${appointment.id})}" method="post" style="display: inline;"
+                      th:if="${appointment.status == 'SCHEDULED'}"
+                      onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <button type="submit" class="btn-cancel">Cancel Appointment</button>
+                </form>
+                <a th:href="@{/appointments/my-appointments}" class="btn-back">Back to My Appointments</a>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Medical Appointment Booking System. All rights reserved.</p>
+</footer>
+</body>
+</html>

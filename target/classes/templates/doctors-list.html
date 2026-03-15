@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Doctors</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .doctors-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .page-header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .doctor-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .doctor-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .doctor-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 50px;
+            border: 3px solid white;
+        }
+
+        .doctor-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .doctor-specialty {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .doctor-body {
+            padding: 25px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .info-icon {
+            color: #667eea;
+            margin-right: 12px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .doctor-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn-book {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .btn-book:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        header {
+            background: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #667eea;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        .no-doctors {
+            text-align: center;
+            color: white;
+            padding: 50px 20px;
+            font-size: 18px;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.2);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <nav class="navbar">
+        <div class="nav-brand">🏥 MediCare</div>
+        <ul class="nav-menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="/doctors">Doctors</a></li>
+            <li><a href="/appointments/my-appointments">My Appointments</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <div class="doctors-container">
+        <div class="page-header">
+            <h1>Meet Our Expert Doctors</h1>
+            <p>Highly qualified medical professionals dedicated to your health and well-being</p>
+        </div>
+
+        <!-- Check if doctors list is empty -->
+        <div th:if="${doctors == null or doctors.isEmpty()}" class="no-doctors">
+            <p>No doctors available at the moment. Please try again later.</p>
+        </div>
+
+        <!-- Display doctors -->
+        <div th:if="${doctors != null and !doctors.isEmpty()}" class="doctors-grid">
+            <div class="doctor-card" th:each="doctor : ${doctors}">
+                <div class="doctor-header">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="doctor-name" th:if="${doctor.user != null}" th:text="${doctor.user.firstName} + ' ' + ${doctor.user.lastName}">Doctor Name</div>
+                    <div class="doctor-name" th:if="${doctor.user == null}">Doctor</div>
+                    <div class="doctor-specialty" th:text="${doctor.specialization} ?: 'Specialist'">Specialty</div>
+                </div>
+
+                <div class="doctor-body">
+                    <div class="info-item">
+                        <i class="info-icon fas fa-stethoscope"></i>
+                        <div th:text="${doctor.specialization} ?: 'Medical Professional'">Specialty</div>
+                    </div>
+
+                    <div class="info-item" th:if="${doctor.user != null and doctor.user.phoneNumber != null}">
+                        <i class="info-icon fas fa-phone"></i>
+                        <div th:text="${doctor.user.phoneNumber}">Phone</div>
+                    </div>
+
+                    <div class="info-item">
+                        <i class="info-icon fas fa-certificate"></i>
+                        <div th:text="${doctor.qualifications} ?: 'MD'">Qualifications</div>
+                    </div>
+
+                    <div class="doctor-footer">
+                        <a href="/appointments/book" class="btn-book">
+                            <i class="fas fa-calendar-check"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>&copy; 2025 Medical Appointment Booking System. All rights reserved.</p>
+</footer>
+</body>
+</html>
